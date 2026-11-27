@@ -1,0 +1,859 @@
+/* Importamos una fuente estilo escritura a mano / boceto de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+}
+
+/* Fondo de hoja de cuaderno cuadriculada con línea de margen roja */
+#loginBackground {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #fdfdfd;
+    background-image: 
+        /* Línea vertical roja típica de margen de libreta */
+        linear-gradient(90deg, transparent 79px, rgba(255, 99, 99, 0.45) 79px, rgba(255, 99, 99, 0.45) 81px, transparent 81px),
+        /* Líneas horizontales de la cuadrícula */
+        linear-gradient(rgba(100, 149, 237, 0.22) 1px, transparent 1px),
+        /* Líneas verticales de la cuadrícula */
+        linear-gradient(90deg, rgba(100, 149, 237, 0.22) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+    background-position: 0 0, -1px -1px, -1px -1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tarjeta principal estilo nota / ficha recortada sobre el cuaderno */
+#LoginPanel {
+    position: relative;
+    background: #fffef7;
+    padding: 45px 40px 35px 40px;
+    width: 340px;
+    min-height: auto !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    
+    /* Bordes irregulares simulando trazo a mano */
+    border: 3px solid #2b2b2b;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 6px 8px 0px rgba(43, 43, 43, 0.15);
+}
+
+/* Ocultamos los <p> vacíos que usaste para separar */
+#LoginPanel p {
+    display: none;
+}
+
+/* Inputs estilo línea de cuaderno / caja bocetada */
+#loginUser,
+#loginPass {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 18px;
+    font-size: 1.25rem;
+    color: #1e3a8a;
+    background: transparent;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 12px 24px 10px 20px / 20px 10px 24px 12px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+#loginUser::placeholder,
+#loginPass::placeholder {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+#loginUser:focus,
+#loginPass:focus {
+    border-color: #2563eb;
+    background-color: rgba(219, 234, 254, 0.35);
+    transform: scale(1.02) rotate(-0.5deg);
+}
+
+/* Botón estilo subrayado / rotulador */
+#loginButton {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #ffffff;
+    background-color: #2b2b2b;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+    cursor: pointer;
+    box-shadow: 3px 4px 0px #ef4444;
+    transition: all 0.15s ease;
+}
+
+#loginButton:hover {
+    background-color: #ef4444;
+    border-color: #2b2b2b;
+    box-shadow: 4px 5px 0px #2b2b2b;
+    transform: translate(-1px, -1px) rotate(0.5deg);
+}
+
+#loginButton:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+
+#abogadoLogo {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: block;
+    pointer-events: none;
+}
+
+#hechoPor {
+    position: fixed;
+    top: 95%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: block;
+    pointer-events: none;
+}
+
+#bienvenido, #bienvenido span {
+    font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+}
+
+#bienvenido {
+    align-items: center;
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2b2b2b;
+    display: block;
+    width: fit-content;
+    position: relative;
+    padding: 10px 20px;
+    margin: 40px auto;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.08);
+    transform-origin: top center;
+    animation: 
+        entradaBoceto 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards,
+        balanceoSuave 3.5s ease-in-out 0.8s infinite;
+}
+
+#bienvenido span {
+    color: #d93848;
+}
+
+#bienvenido::after {
+    content: "";
+    position: absolute;
+    left: 5%;
+    bottom: 2px;
+    width: 90%;
+    height: 6px;
+    background-color: #d93848;
+    border-radius: 50% 20% / 10% 40%;
+    transform: scaleX(0) rotate(-1deg);
+    transform-origin: left center;
+    animation: dibujarTrazoRojo 0.6s ease-out 0.5s forwards;
+}
+
+@keyframes entradaBoceto {
+    0% {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.85) rotate(-3deg);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes dibujarTrazoRojo {
+    0% {
+        transform: scaleX(0) rotate(-1deg);
+    }
+    100% {
+        transform: scaleX(1) rotate(-1deg);
+    }
+}
+
+@keyframes balanceoSuave {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    25% {
+        transform: rotate(1.2deg);
+    }
+    75% {
+        transform: rotate(-1.2deg);
+    }
+}
+
+#botonesMenu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    max-width: 280px;
+    margin: 25px auto 0 auto;
+    padding: 20px 0 15px 0;
+}
+
+#botonesMenu p {
+    display: none;
+}
+
+#botonesMenu button {
+    width: 100%;
+    padding: 13px 20px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.55rem;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    color: #2b2b2b;
+    background-color: #fffef7;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+    cursor: pointer;
+    box-shadow: 4px 5px 0px #2b2b2b;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#clasificacion:hover {
+    background-color: #fef08a;
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+    box-shadow: 6px 7px 0px #2b2b2b;
+}
+
+#ajustes:hover {
+    background-color: #e1abf7;
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+    box-shadow: 6px 7px 0px #2b2b2b;
+}
+
+#botonesMenu button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+
+#jugar {
+    color: #ffffff;
+    background-color: #2b2b2b;
+    box-shadow: 4px 5px 0px #d93848;
+}
+
+#jugar:hover {
+    background-color: #58dd63;
+    color: #ffffff;
+    box-shadow: 6px 7px 0px #2b2b2b;
+    transform: translate(-2px, -2px) rotate(0.6deg);
+}
+
+#salir {
+    margin-top: 8px;
+    border-color: #2b2b2b;
+    box-shadow: 4px 5px 0px #d93848;
+}
+
+#salir:hover {
+    background-color: #d93848;
+    color: #ffffff;
+    box-shadow: 6px 7px 0px #2b2b2b;
+}
+
+#background {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background-color: #fdfdfd;
+    background-image: 
+        /* Línea vertical roja típica de margen de libreta */
+        linear-gradient(90deg, transparent 79px, rgba(255, 99, 99, 0.45) 79px, rgba(255, 99, 99, 0.45) 81px, transparent 81px),
+        /* Líneas horizontales de la cuadrícula */
+        linear-gradient(rgba(100, 149, 237, 0.22) 1px, transparent 1px),
+        /* Líneas verticales de la cuadrícula */
+        linear-gradient(90deg, rgba(100, 149, 237, 0.22) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+    background-position: 0 0, -1px -1px, -1px -1px;
+}
+
+.defaultTitle {
+    font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+    font-weight: 700;
+    color: #2b2b2b;
+    letter-spacing: 1.5px;
+    text-align: center;
+    text-shadow: 2px 3px 0px rgba(43, 43, 43, 0.12);
+    font-size: 60px;
+}
+
+.defaultTitle .letra-caida {
+    display: inline-block;
+    opacity: 0;
+    transform-origin: center bottom;
+    animation: caerLetraBoceto 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation-delay: calc(var(--indice) * 0.06s);
+}
+
+.defaultTitle span .letra-caida {
+    color: #d93848;
+}
+
+@keyframes caerLetraBoceto {
+    0% {
+        opacity: 0;
+        transform: translateY(-65px) rotate(var(--rotacion, -10deg)) scale(1.2);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(6px) rotate(calc(var(--rotacion, -10deg) * -0.3)) scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+#atrasButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: auto;
+    padding: 8px 14px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #2b2b2b;
+    background-color: #fffef7;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+    cursor: pointer;
+    box-shadow: 4px 5px 0px #d93848;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#atrasButton:hover {
+    background-color: #d93848;
+    color: #ffffff;
+    box-shadow: 6px 7px 0px #2b2b2b;
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+}
+
+#atrasButton:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+
+.defaultB {
+    padding: 3px 9px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 0.85rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background-color: #2b2b2b;
+    border: 1.5px solid #2b2b2b;
+    border-radius: 12px 5px 14px 6px / 6px 14px 5px 12px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0px #5c98f1;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.defaultB:hover {
+    background-color: #5c98f1;
+    box-shadow: 2px 3px 0px #2b2b2b;
+    transform: translate(-1px, -1px) rotate(-0.8deg);
+}
+
+.defaultB:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+
+#teclado {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(13, 42px);
+    gap: 8px;
+    width: fit-content;
+    padding: 18px 22px;
+    
+    /* Fondo de pizarra y marco de madera */
+    background-color: #21402d;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+    background-size: 16px 16px;
+    border: 8px solid #8b5a2b;
+    border-radius: 12px;
+    box-shadow: 0 8px 0 #5c3a1a, 0 12px 20px rgba(0, 0, 0, 0.35), inset 0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+#teclado button {
+    width: 42px;
+    height: 42px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #f4f4f4;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 2px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 6px;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+    animation: aparecerTecla 0.35s ease-out forwards;
+    transition: transform 0.1s, background-color 0.15s, opacity 0.15s;
+}
+
+#teclado button:nth-child(1)  { animation-delay: 0.05s; }
+#teclado button:nth-child(2)  { animation-delay: 0.10s; }
+#teclado button:nth-child(3)  { animation-delay: 0.15s; }
+#teclado button:nth-child(4)  { animation-delay: 0.20s; }
+#teclado button:nth-child(5)  { animation-delay: 0.25s; }
+#teclado button:nth-child(6)  { animation-delay: 0.30s; }
+#teclado button:nth-child(7)  { animation-delay: 0.35s; }
+#teclado button:nth-child(8)  { animation-delay: 0.40s; }
+#teclado button:nth-child(9)  { animation-delay: 0.45s; }
+#teclado button:nth-child(10) { animation-delay: 0.50s; }
+#teclado button:nth-child(11) { animation-delay: 0.55s; }
+#teclado button:nth-child(12) { animation-delay: 0.60s; }
+#teclado button:nth-child(13) { animation-delay: 0.65s; }
+#teclado button:nth-child(14) { animation-delay: 0.70s; }
+#teclado button:nth-child(15) { animation-delay: 0.75s; }
+#teclado button:nth-child(16) { animation-delay: 0.80s; }
+#teclado button:nth-child(17) { animation-delay: 0.85s; }
+#teclado button:nth-child(18) { animation-delay: 0.90s; }
+#teclado button:nth-child(19) { animation-delay: 0.95s; }
+#teclado button:nth-child(20) { animation-delay: 1.00s; }
+#teclado button:nth-child(21) { animation-delay: 1.05s; }
+#teclado button:nth-child(22) { animation-delay: 1.10s; }
+#teclado button:nth-child(23) { animation-delay: 1.15s; }
+#teclado button:nth-child(24) { animation-delay: 1.20s; }
+#teclado button:nth-child(25) { animation-delay: 1.25s; }
+#teclado button:nth-child(26) { animation-delay: 1.30s; }
+
+@keyframes aparecerTecla {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#teclado button:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.22);
+    border-style: solid;
+    border-color: #f1db31;
+    color: #f1db31;
+    transform: translateY(-2px);
+}
+
+#teclado button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+/* Estilo para cuando la letra ya se ha pulsado (disabled) */
+#teclado button:disabled {
+    opacity: 0.35;
+    border-style: dotted;
+    cursor: not-allowed;
+    text-decoration: line-through;
+}
+
+#contenido {
+    display: flex;
+    justify-content: center;
+    padding: 0 20px 80px 20px;
+}
+
+#contenido table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 90%;
+    max-width: 850px;
+    
+    /* Fondo de pizarra y marco de madera igual que el teclado */
+    background-color: #21402d;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+    background-size: 16px 16px;
+    border: 8px solid #8b5a2b;
+    border-radius: 12px;
+    box-shadow: 0 8px 0 #5c3a1a, 0 12px 20px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+#contenido th {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: 1.5px;
+    color: #f1db31;
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 15px 16px;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+    border-right: 1.5px dashed rgba(255, 255, 255, 0.25);
+    text-align: center;
+    text-shadow: 0 0 2px rgba(241, 219, 49, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+#contenido td {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    padding: 12px 16px;
+    color: #f4f4f4;
+    border-bottom: 1.5px dashed rgba(255, 255, 255, 0.3);
+    border-right: 1.5px dashed rgba(255, 255, 255, 0.2);
+    text-align: center;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.45), 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+#contenido td:first-child {
+    text-align: left;
+    color: #93c5fd;
+    text-shadow: 0 0 2px rgba(147, 197, 253, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+#contenido th:last-child,
+#contenido td:last-child {
+    border-right: none;
+}
+
+#contenido tr:last-child td {
+    border-bottom: none;
+}
+
+#contenido tr:hover td {
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.15s ease;
+}
+
+#contenido tr {
+    animation: aparecer-fila 0.45s ease both;
+}
+
+#contenido tr:nth-child(1) { animation-delay: 0.05s; }
+#contenido tr:nth-child(2) { animation-delay: 0.15s; }
+#contenido tr:nth-child(3) { animation-delay: 0.25s; }
+#contenido tr:nth-child(4) { animation-delay: 0.35s; }
+#contenido tr:nth-child(5) { animation-delay: 0.45s; }
+#contenido tr:nth-child(6) { animation-delay: 0.55s; }
+#contenido tr:nth-child(7) { animation-delay: 0.65s; }
+#contenido tr:nth-child(8) { animation-delay: 0.75s; }
+#contenido tr:nth-child(9) { animation-delay: 0.85s; }
+#contenido tr:nth-child(10) { animation-delay: 0.95s; }
+#contenido tr:nth-child(n+11) { animation-delay: 1.05s; }
+
+@keyframes aparecer-fila {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#leaderboardFilter {
+    display: block;
+    margin: 0 auto 24px auto;
+    padding: 14px 40px 12px 18px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #2b2b2b;
+
+    /* Color amarillo clásico de Post-it con franja de pegamento arriba */
+    background-color: #fef08a;
+    background-image: 
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232b2b2b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>"),
+        linear-gradient(180deg, rgba(234, 179, 8, 0.35) 0%, rgba(234, 179, 8, 0.35) 10px, transparent 10px);
+    background-repeat: no-repeat, no-repeat;
+    background-position: right 12px center, top left;
+
+    /* Borde fino de papel y leve inclinación de pegatina */
+    border: 1.5px solid #eab308;
+    border-radius: 2px 2px 14px 3px / 2px 2px 6px 3px;
+    transform: rotate(-1.5deg);
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.18),
+        3px 6px 10px rgba(0, 0, 0, 0.12);
+
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+/* Al pasar el ratón se levanta un poco como si la despegaras */
+#leaderboardFilter:hover {
+    background-color: #fde047;
+    transform: rotate(0deg) translateY(-3px) scale(1.03);
+    box-shadow: 
+        0 8px 14px rgba(0, 0, 0, 0.22),
+        4px 10px 15px rgba(0, 0, 0, 0.14);
+}
+
+#leaderboardFilter:focus {
+    transform: rotate(0deg);
+    border-color: #2b2b2b;
+}
+
+#leaderboardFilter option {
+    background-color: #fef9c3;
+    color: #2b2b2b;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.15rem;
+}
+
+/* Contenedor de Stats para anclar el Post-it azul a la esquina superior derecha */
+#statsContainer {
+    position: relative;
+    width: 90%;
+    max-width: 740px;
+    margin: 45px auto 55px auto;
+}
+
+#statsTitle {
+    position: absolute;
+    top: -28px;
+    right: -12px;
+    z-index: 10;
+    margin: 0;
+    padding: 10px 24px 8px 24px;
+    font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #1e3a8a;
+
+    /* Color azul clásico de Post-it con franja de pegamento arriba */
+    background-color: #bae6fd;
+    background-image: linear-gradient(180deg, rgba(14, 165, 233, 0.35) 0%, rgba(14, 165, 233, 0.35) 9px, transparent 9px);
+    background-repeat: no-repeat;
+    background-position: top left;
+
+    /* Borde fino de papel y leve inclinación de pegatina */
+    border: 1.5px solid #38bdf8;
+    border-radius: 2px 2px 16px 3px / 2px 2px 7px 3px;
+    transform: rotate(5deg);
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.18),
+        3px 6px 10px rgba(0, 0, 0, 0.14);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#statsTitle:hover {
+    transform: rotate(2deg) translateY(-3px) scale(1.04);
+    box-shadow: 
+        0 7px 12px rgba(0, 0, 0, 0.22),
+        4px 9px 14px rgba(0, 0, 0, 0.16);
+}
+
+#playerStats {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+}
+
+#playerStats table {
+    position: relative;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+
+    /* Superficie blanca brillante con reflejo diagonal y cuadrícula muy tenue */
+    background-color: #ffffff;
+    background-image: 
+        linear-gradient(125deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.85) 50%, rgba(226, 232, 240, 0.35) 100%),
+        radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 0);
+    background-size: 100% 100%, 18px 18px;
+
+    /* Marco de aluminio plateado con doble relieve */
+    border: 10px solid #cbd5e1;
+    outline: 3px solid #2b2b2b;
+    border-radius: 14px;
+    box-shadow: 
+        0 10px 0 #64748b,
+        0 13px 0 #2b2b2b,
+        0 18px 25px rgba(0, 0, 0, 0.25),
+        inset 0 0 0 2px #64748b,
+        inset 0 4px 10px rgba(0, 0, 0, 0.08);
+    overflow: visible;
+}
+
+/* Bandeja inferior de la pizarra con 3 rotuladores apoyados */
+#playerStats table::after {
+    content: "";
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 65%;
+    height: 10px;
+    border-radius: 0 0 8px 8px;
+    border: 2.5px solid #2b2b2b;
+    background: 
+        /* Rotulador rojo */
+        linear-gradient(90deg, transparent 12%, #d93848 12%, #d93848 28%, #1e293b 28%, #1e293b 32%, transparent 32%),
+        /* Rotulador azul */
+        linear-gradient(90deg, transparent 42%, #2563eb 42%, #2563eb 58%, #1e293b 58%, #1e293b 62%, transparent 62%),
+        /* Rotulador verde */
+        linear-gradient(90deg, transparent 72%, #16a34a 72%, #16a34a 88%, #1e293b 88%, #1e293b 92%, transparent 92%),
+        #94a3b8;
+    box-shadow: 0 4px 0 #2b2b2b;
+}
+
+#playerStats th {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-weight: bold;
+    font-size: 1.35rem;
+    letter-spacing: 1.2px;
+    color: #d93848;
+    background-color: rgba(248, 250, 252, 0.85);
+    padding: 14px 14px 10px 14px;
+    border-bottom: 3px solid #2b2b2b;
+    border-right: 2px dashed rgba(43, 43, 43, 0.22);
+    text-align: center;
+    text-shadow: 1px 1px 0px rgba(217, 56, 72, 0.15);
+}
+
+#playerStats th:first-child {
+    border-top-left-radius: 4px;
+}
+
+#playerStats th:last-child {
+    border-top-right-radius: 4px;
+    border-right: none;
+}
+
+#playerStats td {
+    font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    letter-spacing: 0.5px;
+    padding: 16px 14px;
+    color: #1e293b;
+    border-right: 2px dashed rgba(43, 43, 43, 0.18);
+    text-align: center;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+/* Nickname en rotulador azul */
+#playerStats td:first-child {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #2563eb;
+    border-bottom-left-radius: 4px;
+}
+
+/* Monedas en verde rotulador */
+#playerStats td:nth-child(3) {
+    color: #16a34a;
+}
+
+/* XP Total en morado rotulador */
+#playerStats td:nth-child(4) {
+    color: #7c3aed;
+}
+
+#playerStats td:last-child {
+    border-right: none;
+    border-bottom-right-radius: 4px;
+}
+
+#playerStats td:hover {
+    background-color: rgba(254, 240, 138, 0.45);
+    transform: scale(1.06);
+}
+
+#extraButtons {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    align-items: start;
+}
+
+#menuWrapper {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    margin: 25px auto 0 auto;
+}
+
+#menuWrapper #botonesMenu {
+    margin: 0;
+}
+
+#extraButtons {
+    position: absolute;
+    right: calc(100% + 150px);
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 230px;
+}
+
+#extraButtons button {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.35rem;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    color: #2b2b2b;
+    background-color: #fffef7;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 20px 10px 22px 12px / 12px 22px 10px 20px;
+    cursor: pointer;
+    box-shadow: 4px 5px 0px #2563eb;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#paseCorte:hover {
+    background-color: #bae6fd;
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+    box-shadow: 6px 7px 0px #2b2b2b;
+}
+
+#boletines:hover {
+    background-color: #fed7aa;
+    transform: translate(-2px, -2px) rotate(0.6deg);
+    box-shadow: 6px 7px 0px #2b2b2b;
+}
+
+#extraButtons button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}

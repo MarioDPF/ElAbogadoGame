@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Abogado 0.1</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/utiles.js"></script>
+</head>
+<body id="background" onload="playerStats()">
+    <h1 id="bienvenido">Bienvenido, <span id="name"></span></h1>
+    <script>
+        document.getElementById('name').textContent = sessionStorage.getItem('username') || '';
+    </script>
+
+    <div id="menuWrapper">
+        <div id="extraButtons">
+            <button id="paseCorte" onclick="window.location.href = 'corte.html';">PASE A LA CORTE</button>
+            <button id="boletines" onclick="window.location.href = 'boletines.html';">BOLETINES DE ESTADO</button>
+        </div>
+
+        <div id="botonesMenu">
+            <button id="jugar" onclick="window.location.href = 'game.html';">Jugar</button>
+            <button id="clasificacion" onclick="window.location.href = 'leaderboard.html';">Clasificación</button>
+            <button id="ajustes" onclick="window.location.href = 'settings.html';">Ajustes</button>
+            <button id="salir" onclick="window.location.href = 'index.html';">Salir</button>
+        </div>
+    </div>
+
+    <div align="center" id="statsContainer">
+        <h2 id="statsTitle" >STATS</h2>
+        <div id="playerStats"></div>
+    </div>
+
+</body>
+</html>
