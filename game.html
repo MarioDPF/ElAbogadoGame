@@ -9,7 +9,25 @@
 </head>
 <body id="background" onload="generarTeclado()">
     <h1 align="center">¿QUÉ PALABRA ES?</h1>
+
+    <img id="hangman" src="images/hangman.png">
+    <p id="palabra">
     <button id="atrasButton" onclick="window.location.href = 'mainMenu.html';">ATRÁS</button>
     <p id="teclado">
+
+    <!-- Pop-up de fin de partida -->
+<div id="modalOverlay">
+    <div id="modalPartida">
+        <h2 id="modalTitulo">¡CASO GANADO!</h2>
+        <p id="modalPalabra"></p>
+        <p id="modalFallos"></p>
+        <p id="modalRecompensa"></p>
+
+        <div id="modalBotones">
+            <button id="btnOtraPartida" onclick="window.location.reload()">Jugar otra</button>
+            <button id="btnVolverMenu" onclick="window.location.href = 'mainMenu.html'">Menú principal</button>
+        </div>
+    </div>
+</div>
 </body>
 </html>

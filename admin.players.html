@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Abogado | Clasificación</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/utiles.js"></script>
+</head>
+<body id="background" onload="tablaAdminJugadores()">
+    <h1 align="center" class="defaultTitle" style="color: #8731f1;">JUGADORES</h1>
+
+    <select id="leaderboardFilter" onchange="tablaAdminJugadores()">
+        <option value="id" selected>FILTRAR</option>
+        <option value="nivel">NIVEL</option>
+        <option value="xp_total">XP TOTAL</option>
+        <option value="monedas">MONEDAS</option>
+        <option value="partidas_jugadas">PARTIDAS JUGADAS</option>
+        <option value="partidas_ganadas">PARTIDAS GANADAS</option>
+    </select>
+    
+    <div align="center" id="contenido"></div>
+    
+    <button id="atrasButton" onclick="window.location.href = 'admin.panel.html';">ATRÁS</button>
+</body>
+</html>
