@@ -632,46 +632,156 @@
     font-size: 1.15rem;
 }
 
-/* Contenedor de Stats para anclar el Post-it azul a la esquina superior derecha */
 #statsContainer {
     position: relative;
+    width: fit-content;
+    margin: 25px auto 55px auto;
+    z-index: 50;
+}
+
+#matches {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 20px 80px 20px;
+}
+
+#matches p {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.4rem;
+    color: #2b2b2b;
+    background-color: #fffef7;
+    padding: 12px 24px;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
+    box-shadow: 4px 5px 0px #2b2b2b;
+}
+
+#matches table {
+    border-collapse: separate;
+    border-spacing: 0;
     width: 90%;
-    max-width: 740px;
-    margin: 45px auto 55px auto;
+    max-width: 850px;
+    background-color: #21402d;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+    background-size: 16px 16px;
+    border: 8px solid #8b5a2b;
+    border-radius: 12px;
+    box-shadow: 0 8px 0 #5c3a1a, 0 12px 20px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+}
+
+#matches th {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+    color: #f1db31;
+    background-color: rgba(0, 0, 0, 0.25);
+    padding: 14px 16px;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.55);
+    border-right: 1.5px dashed rgba(255, 255, 255, 0.25);
+    text-align: center;
+    text-shadow: 0 0 2px rgba(241, 219, 49, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+#matches td {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    padding: 12px 14px;
+    color: #f4f4f4;
+    border-bottom: 1.5px dashed rgba(255, 255, 255, 0.3);
+    border-right: 1.5px dashed rgba(255, 255, 255, 0.2);
+    text-align: center;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.45), 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Palabra en azul tiza */
+#matches td:nth-child(1) {
+    text-align: left;
+    color: #93c5fd;
+    text-shadow: 0 0 2px rgba(147, 197, 253, 0.5), 1px 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* XP en morado claro tiza */
+#matches td:nth-child(4) {
+    color: #d8b4fe;
+}
+
+/* Monedas en dorado tiza */
+#matches td:nth-child(5) {
+    color: #fde047;
+}
+
+/* Fecha un poco más compacta */
+#matches td:nth-child(6) {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+}
+
+#matches th:last-child,
+#matches td:last-child {
+    border-right: none;
+}
+
+#matches tr:last-child td {
+    border-bottom: none;
+}
+
+#matches tr:hover td {
+    background-color: rgba(255, 255, 255, 0.1);
+    transition: background-color 0.15s ease;
+}
+
+#matches tr {
+    animation: aparecer-fila 0.45s ease both;
+}
+
+#matches tr:nth-child(1) { animation-delay: 0.05s; }
+#matches tr:nth-child(2) { animation-delay: 0.12s; }
+#matches tr:nth-child(3) { animation-delay: 0.19s; }
+#matches tr:nth-child(4) { animation-delay: 0.26s; }
+#matches tr:nth-child(5) { animation-delay: 0.33s; }
+#matches tr:nth-child(n+6) { animation-delay: 0.40s; }
+
+#profileContainer {
+    position: fixed;
+    top: 27%;
+    right: 25%;
+    width: fit-content;
+    margin: 0;
+    z-index: 50;
 }
 
 #statsTitle {
     position: absolute;
-    top: -28px;
-    right: -12px;
+    bottom: -24px;
+    right: -32px;
     z-index: 10;
     margin: 0;
-    padding: 10px 24px 8px 24px;
+    padding: 8px 10px 2px 10px;
     font-family: 'Fredoka', 'Patrick Hand', cursive, sans-serif;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 700;
     letter-spacing: 2px;
     color: #1e3a8a;
-
-    /* Color azul clásico de Post-it con franja de pegamento arriba */
     background-color: #bae6fd;
     background-image: linear-gradient(180deg, rgba(14, 165, 233, 0.35) 0%, rgba(14, 165, 233, 0.35) 9px, transparent 9px);
     background-repeat: no-repeat;
     background-position: top left;
-
-    /* Borde fino de papel y leve inclinación de pegatina */
     border: 1.5px solid #38bdf8;
     border-radius: 2px 2px 16px 3px / 2px 2px 7px 3px;
-    transform: rotate(5deg);
+    transform: rotate(-10deg);
     box-shadow: 
         0 4px 6px rgba(0, 0, 0, 0.18),
         3px 6px 10px rgba(0, 0, 0, 0.14);
-
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 #statsTitle:hover {
-    transform: rotate(2deg) translateY(-3px) scale(1.04);
+    transform: rotate(-2deg) translateY(-3px) scale(1.04);
     box-shadow: 
         0 7px 12px rgba(0, 0, 0, 0.22),
         4px 9px 14px rgba(0, 0, 0, 0.16);
@@ -971,3 +1081,882 @@
     box-shadow: 5px 6px 0px #2b2b2b;
 }
 
+/* Contenedor de los controles de baneo */
+#banToolInput,
+#banToolButton,
+#banToolCancel {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 1.25rem;
+    vertical-align: middle;
+}
+
+/* Centra el div padre que contiene el input y los botones */
+div:has(> #banToolInput) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 0 auto 22px auto;
+    width: fit-content;
+}
+
+/* Input estilo nota de cuaderno con borde rojo de alerta */
+#banToolInput {
+    width: 320px;
+    padding: 10px 16px;
+    font-weight: bold;
+    color: #2b2b2b;
+    background-color: #fffef7;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
+    box-shadow: 3px 4px 0px #d93848;
+    outline: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    animation: aparecerHerramientaBan 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+#banToolInput::placeholder {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+#banToolInput:focus {
+    background-color: #fef2f2;
+    border-color: #d93848;
+    transform: translate(-1px, -1px) rotate(-0.4deg);
+    box-shadow: 4px 5px 0px #2b2b2b;
+}
+
+/* Botón confirmar baneo (rojo peligro) */
+#banToolButton {
+    padding: 10px 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background-color: #d93848;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 18px 8px 20px 10px / 10px 20px 8px 18px;
+    cursor: pointer;
+    box-shadow: 3px 4px 0px #2b2b2b;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    animation: aparecerHerramientaBan 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+#banToolButton:hover {
+    background-color: #b91c1c;
+    transform: translate(-2px, -2px) rotate(0.6deg);
+    box-shadow: 5px 6px 0px #2b2b2b;
+}
+
+#banToolButton:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+
+/* Botón cancelar (papel crema neutro) */
+#banToolCancel {
+    padding: 10px 16px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #2b2b2b;
+    background-color: #fffef7;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 14px 20px 12px 18px / 18px 12px 20px 14px;
+    cursor: pointer;
+    box-shadow: 3px 4px 0px #64748b;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    animation: aparecerHerramientaBan 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+#banToolCancel:hover {
+    background-color: #e2e8f0;
+    transform: translate(-2px, -2px) rotate(-0.6deg);
+    box-shadow: 5px 6px 0px #2b2b2b;
+}
+
+#banToolCancel:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+
+@keyframes aparecerHerramientaBan {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+#solveButton {
+    position: fixed;
+    bottom: 200px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.2deg);
+    padding: 6px 26px;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #fff5f5;
+
+    /* Cuerpo cilíndrico de tiza roja con relieve y textura polvorienta */
+    background: 
+        radial-gradient(circle at 20% 35%, rgba(255, 255, 255, 0.25) 1px, transparent 1.5px),
+        radial-gradient(circle at 75% 65%, rgba(255, 255, 255, 0.2) 1px, transparent 1.5px),
+        linear-gradient(180deg, #f87171 0%, #dc2626 45%, #991b1b 100%);
+    background-size: 14px 14px, 18px 18px, 100% 100%;
+
+    /* Extremos ligeramente desgastados como una tiza usada */
+    border: none;
+    border-left: 4px solid #fca5a5;
+    border-right: 3px solid #7f1d1d;
+    border-radius: 5px 8px 6px 4px / 10px 8px 10px 8px;
+
+    /* Sombra apoyada sobre el marco de madera + polvo de tiza roja */
+    box-shadow: 
+        0 4px 0 #7f1d1d,
+        0 6px 8px rgba(0, 0, 0, 0.35),
+        0 0 10px rgba(239, 68, 68, 0.45);
+
+    text-shadow: 1px 1px 1px rgba(127, 29, 29, 0.85);
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+#solveButton:hover {
+    filter: brightness(1.08);
+    transform: translate(-50%, -3px) rotate(0.8deg);
+    box-shadow: 
+        0 6px 0 #7f1d1d,
+        0 10px 14px rgba(0, 0, 0, 0.4),
+        0 0 14px rgba(248, 113, 113, 0.65);
+}
+
+#solveButton:active {
+    transform: translate(-50%, 1px) rotate(-0.5deg);
+    box-shadow: 
+        0 2px 0 #7f1d1d,
+        0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   PASE DE BATALLA EN LÍNEA CON TOKENS (LA CORTE)
+   ========================================================= */
+
+#paseHeaderCard {
+    width: 90%;
+    max-width: 880px;
+    margin: 0 auto 28px auto;
+    padding: 18px 24px;
+    background-color: #fffef7;
+    border: 3px solid #2b2b2b;
+    border-radius: 18px 10px 20px 12px / 12px 20px 10px 18px;
+    box-shadow: 5px 6px 0px #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.paseHeaderTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 1.35rem;
+    color: #2b2b2b;
+}
+
+.paseUserLabel {
+    color: #64748b;
+    margin-right: 6px;
+}
+
+.paseNivelBadge {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.55rem;
+    color: #2b2b2b;
+    background-color: #fef08a;
+    padding: 4px 18px;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px #2b2b2b;
+}
+
+.paseTokenBadge {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.55rem;
+    color: #ffffff;
+    background-color: #2563eb;
+    padding: 4px 18px;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 12px;
+    box-shadow: 3px 3px 0px #2b2b2b;
+}
+
+.paseBarraWrapper {
+    position: relative;
+    width: 100%;
+    height: 30px;
+    background-color: #e2e8f0;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.paseBarraRelleno {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #22c55e);
+    transition: width 0.5s ease;
+}
+
+.paseBarraTexto {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #1e293b;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
+
+.paseHeaderBottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #334155;
+}
+
+#paseTrackWrapper {
+    width: 92%;
+    max-width: 1200px;
+    margin: 0 auto 90px auto;
+    padding: 22px 18px;
+    background-color: #21402d;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+    background-size: 16px 16px;
+    border: 8px solid #8b5a2b;
+    border-radius: 14px;
+    box-shadow: 0 8px 0 #5c3a1a, 0 12px 20px rgba(0, 0, 0, 0.35), inset 0 0 18px rgba(0, 0, 0, 0.55);
+    overflow-x: auto;
+}
+
+.paseTrack {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 10px;
+}
+
+.paseCard {
+    flex: 0 0 175px;
+    background-color: #fffef7;
+    border: 3px solid #2b2b2b;
+    border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    transition: transform 0.15s ease;
+    user-select: none;
+}
+
+.paseCard.desbloqueado {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    box-shadow: 4px 5px 0px #16a34a;
+}
+
+.paseCard.canjeable {
+    background-color: #fef9c3;
+    border-color: #eab308;
+    box-shadow: 4px 5px 0px #ca8a04;
+    cursor: pointer;
+}
+
+.paseCard.canjeable:hover {
+    transform: translateY(-5px);
+    background-color: #fef08a;
+}
+
+.paseCard.bloqueado {
+    background-color: #e2e8f0;
+    opacity: 0.72;
+    box-shadow: 4px 5px 0px #475569;
+    cursor: not-allowed;
+}
+
+.paseCard.nivelActual {
+    box-shadow: 0 0 0 3px #93c5fd, 5px 6px 0px #2563eb;
+}
+
+.paseCardNivel {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    color: #ffffff;
+    background-color: #2b2b2b;
+    padding: 3px 12px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.paseCard.desbloqueado .paseCardNivel {
+    background-color: #16a34a;
+}
+
+.paseCard.canjeable .paseCardNivel {
+    background-color: #ca8a04;
+}
+
+.paseCardIcono {
+    font-size: 2.3rem;
+    margin: 4px 0;
+}
+
+.paseCardTipo {
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #64748b;
+}
+
+.paseCardNombre {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #1e293b;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.paseCardEstado {
+    margin-top: auto;
+    font-size: 0.95rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.paseCard.desbloqueado .paseCardEstado {
+    background-color: #bbf7d0;
+    color: #15803d;
+    border: 1.5px solid #16a34a;
+}
+
+.paseCard.canjeable .paseCardEstado {
+    background-color: #fde047;
+    color: #854d0e;
+    border: 1.5px solid #ca8a04;
+}
+
+.paseCard.bloqueado .paseCardEstado {
+    background-color: #cbd5e1;
+    color: #475569;
+    border: 1.5px solid #64748b;
+}
+
+/* Skin 1: Tiza Blanca */
+body.cursor-tiza, body.cursor-tiza * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='2,30 8,28 28,8 24,4 4,24' fill='%23ffffff' stroke='%232b2b2b' stroke-width='2'/></svg>") 2 30, auto !important;
+}
+
+/* Skin 2: Mazo de Juez */
+body.cursor-mazo, body.cursor-mazo * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><rect x='4' y='4' width='16' height='9' rx='2' transform='rotate(-35 12 8)' fill='%238b5a2b' stroke='%232b2b2b' stroke-width='2'/><rect x='13' y='12' width='4' height='18' rx='1' transform='rotate(-35 15 21)' fill='%23d97706' stroke='%232b2b2b' stroke-width='2'/></svg>") 6 6, auto !important;
+}
+
+/* Skin 3: Tiza Dorada */
+body.cursor-dorada, body.cursor-dorada * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='2,30 8,28 28,8 24,4 4,24' fill='%23facc15' stroke='%232b2b2b' stroke-width='2'/></svg>") 2 30, auto !important;
+}
+
+/* Skin 4: Pluma Estilográfica */
+body.cursor-pluma, body.cursor-pluma * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='2,30 12,26 28,10 22,4 6,20' fill='%232563eb' stroke='%232b2b2b' stroke-width='2'/><circle cx='14' cy='18' r='2' fill='%23fef08a'/></svg>") 2 30, auto !important;
+}
+
+/* Nuevos punteros SVG de Boletines */
+body.cursor-esmeralda,
+body.cursor-esmeralda * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='2,30 8,28 28,8 24,4 4,24' fill='%2310b981' stroke='%232b2b2b' stroke-width='2'/></svg>") 2 30, auto !important;
+}
+
+body.cursor-rubi,
+body.cursor-rubi * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='2,30 12,26 28,10 22,4 6,20' fill='%23e11d48' stroke='%232b2b2b' stroke-width='2'/><circle cx='14' cy='18' r='2' fill='%23ffe4e6'/></svg>") 2 30, auto !important;
+}
+
+body.cursor-sombra,
+body.cursor-sombra * {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><polygon points='4,2 4,26 11,19 16,30 21,28 16,17 25,17' fill='%236d28d9' stroke='%23f5f3ff' stroke-width='2'/></svg>") 4 2, auto !important;
+}
+
+/* =========================================================
+   SECCIÓN DE CONSUMIBLES Y SKINS (PERFIL Y JUEGO)
+   ========================================================= */
+
+#consumiblesCard {
+    width: 90%;
+    max-width: 860px;
+    margin: 0 auto 32px auto;
+    padding: 20px 24px;
+    background-color: #fffef7;
+    border: 3px solid #2b2b2b;
+    border-radius: 18px 10px 20px 12px / 12px 20px 10px 18px;
+    box-shadow: 5px 6px 0px #8731f1;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.consumibleGrupo h3 {
+    margin: 0 0 10px 0;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.35rem;
+    color: #2b2b2b;
+}
+
+.consumibleOpciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.skinBtn {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 7px 14px;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 12px 6px 14px 8px;
+    box-shadow: 3px 3px 0px #2b2b2b;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.skinBtn:hover {
+    transform: translateY(-2px);
+    background-color: #fef9c3;
+}
+
+.skinBtn.activa {
+    background-color: #dcfce7;
+    border-color: #16a34a;
+    color: #15803d;
+    box-shadow: 3px 3px 0px #16a34a;
+}
+
+/* Efectos visuales para Hangman Skins */
+#hangman.hangman-neon {
+    filter: drop-shadow(0 0 8px #38bdf8) hue-rotate(180deg) brightness(1.2);
+}
+
+#hangman.hangman-dorado {
+    filter: sepia(1) saturate(4) hue-rotate(10deg) brightness(1.05);
+}
+
+#hangman.hangman-rojo {
+    filter: sepia(1) saturate(5) hue-rotate(315deg) brightness(0.95);
+}
+
+/* Temas de color para el fondo (#background) */
+body#background.tema-nordico {
+    background-color: #e0f2fe !important;
+}
+
+body#background.tema-nocturno {
+    background-color: #14247e !important;
+    color: #f8fafc;
+}
+
+body#background.tema-imperial {
+    background-color: #fef9c3 !important;
+}
+
+.skinBtn:disabled,
+.skinBtn.bloqueada {
+    opacity: 0.55;
+    background-color: #e2e8f0;
+    color: #64748b;
+    border-color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.titleSelect {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 8px 36px 8px 16px;
+    min-width: 280px;
+    background-color: #fffef7;
+    color: #2b2b2b;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 14px 8px 16px 10px / 10px 16px 8px 14px;
+    box-shadow: 3px 4px 0px #8731f1;
+    cursor: pointer;
+    outline: none;
+    text-align: center;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238731f1' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.titleSelect:hover {
+    transform: translateY(-2px);
+    background-color: #fef9c3;
+    box-shadow: 4px 5px 0px #8731f1;
+}
+
+.titleSelect:focus {
+    border-color: #8731f1;
+}
+
+.titleSelect option {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background-color: #fffef7;
+    color: #2b2b2b;
+}
+
+.titleSelect option:disabled {
+    color: #94a3b8;
+    background-color: #f1f5f9;
+}
+
+select,
+#select_titulo_skin,
+#select_mouse_skin,
+#select_hangman_skin,
+#select_color_skin {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    display: inline-block;
+    min-width: 220px;
+    max-width: 100%;
+    padding: 10px 40px 10px 16px;
+    margin: 6px 0 14px;
+
+    background-color: #fffef7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%232b2b2b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    background-size: 16px 16px;
+
+    color: #2b2b2b;
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.25;
+
+    border: 2.5px solid #2b2b2b;
+    border-radius: 12px 8px 14px 10px;
+    box-shadow: 3px 4px 0px #2b2b2b;
+    cursor: pointer;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+
+select:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 5px 0px #8731f1;
+    border-color: #8731f1;
+}
+
+select:focus,
+select:active {
+    outline: none;
+    transform: translate(1px, 1px);
+    box-shadow: 2px 2px 0px #8731f1;
+    border-color: #8731f1;
+    background-color: #faf5ff;
+}
+
+select option {
+    background-color: #fffef7;
+    color: #2b2b2b;
+    font-weight: 700;
+    padding: 8px 12px;
+}
+
+select option:disabled {
+    background-color: #f1efe8;
+    color: #8c887d;
+    font-style: italic;
+}
+
+select:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    box-shadow: 2px 2px 0px #8c887d;
+    transform: none;
+}
+
+/* Temas / colores de Boletines en cualquier pantalla conservando cuadrícula */
+body.tema-esmeralda,
+#background.tema-esmeralda,
+#loginBackground.tema-esmeralda {
+    background-color: #164232 !important;
+    background-image:
+        linear-gradient(90deg, transparent 79px, rgba(255, 99, 99, 0.45) 79px, rgba(255, 99, 99, 0.45) 81px, transparent 81px),
+        linear-gradient(rgba(167, 243, 208, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(167, 243, 208, 0.16) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 24px 24px, 24px 24px !important;
+    background-position: 0 0, -1px -1px, -1px -1px !important;
+    color: #ecfdf5 !important;
+}
+
+body.tema-carmin,
+#background.tema-carmin,
+#loginBackground.tema-carmin {
+    background-color: #4a1520 !important;
+    background-image:
+        linear-gradient(90deg, transparent 79px, rgba(255, 130, 130, 0.45) 79px, rgba(255, 130, 130, 0.45) 81px, transparent 81px),
+        linear-gradient(rgba(254, 205, 211, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(254, 205, 211, 0.16) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 24px 24px, 24px 24px !important;
+    background-position: 0 0, -1px -1px, -1px -1px !important;
+    color: #fff1f2 !important;
+}
+
+body.tema-medianoche,
+#background.tema-medianoche,
+#loginBackground.tema-medianoche {
+    background-color: #162033 !important;
+    background-image:
+        linear-gradient(90deg, transparent 79px, rgba(255, 99, 99, 0.45) 79px, rgba(255, 99, 99, 0.45) 81px, transparent 81px),
+        linear-gradient(rgba(147, 197, 253, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 197, 253, 0.16) 1px, transparent 1px) !important;
+    background-size: 100% 100%, 24px 24px, 24px 24px !important;
+    background-position: 0 0, -1px -1px, -1px -1px !important;
+    color: #f8fafc !important;
+}
+
+/* =========================================================
+   CAJAS DE BOLETINES DEL ESTADO (TÍTULOS, TEMAS Y PUNTEROS)
+   ========================================================= */
+
+#boletinesCajasGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    width: 92%;
+    max-width: 920px;
+    margin: 18px auto 24px auto;
+}
+
+.cajaBoletinCard {
+    background-color: #fffef7;
+    border: 3px solid #2b2b2b;
+    border-radius: 18px 10px 20px 12px / 12px 20px 10px 18px;
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.cajaBoletinCard.caja-titulos {
+    box-shadow: 5px 6px 0px #8731f1;
+}
+
+.cajaBoletinCard.caja-temas {
+    box-shadow: 5px 6px 0px #0ea5e9;
+}
+
+.cajaBoletinCard.caja-punteros {
+    box-shadow: 5px 6px 0px #d97706;
+}
+
+.cajaBoletinCard:hover {
+    transform: translateY(-4px) rotate(-0.6deg);
+    background-color: #fefce8;
+    box-shadow: 7px 9px 0px #2b2b2b;
+}
+
+.cajaBoletinCard:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px #2b2b2b;
+}
+
+.cajaEmoji {
+    font-size: 2.3rem;
+    line-height: 1.1;
+}
+
+.cajaTitulo {
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #2b2b2b;
+}
+
+.cajaDesc {
+    margin: 0;
+    font-size: 1.05rem;
+    color: #334155;
+    line-height: 1.3;
+}
+
+.cajaProb {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #64748b;
+    background-color: #f1f5f9;
+    border: 1.5px dashed #94a3b8;
+    border-radius: 8px;
+    padding: 4px 10px;
+}
+
+.btnAbrirCaja {
+    margin-top: auto;
+    padding: 9px 18px;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background-color: #2b2b2b;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 14px 8px 16px 10px;
+    box-shadow: 3px 3px 0px #d93848;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.cajaBoletinCard:hover .btnAbrirCaja {
+    background-color: #d93848;
+}
+
+#resultadoBoletin {
+    width: 90%;
+    max-width: 520px;
+    margin: 0 auto 24px auto;
+    text-align: center;
+}
+
+#inventarioBoletinWrapper {
+    width: 92%;
+    max-width: 920px;
+    margin: 0 auto 80px auto;
+    padding: 18px 20px;
+    background-color: #fffef7;
+    border: 3px solid #2b2b2b;
+    border-radius: 18px 10px 20px 12px / 12px 20px 10px 18px;
+    box-shadow: 5px 6px 0px #2b2b2b;
+}
+
+#inventarioBoletinWrapper h3 {
+    margin: 0 0 14px 0;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.4rem;
+    color: #2b2b2b;
+}
+
+#inventarioBoletin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badgeObjetoObtenido {
+    padding: 6px 12px;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    background-color: #ffffff;
+    border: 2px solid currentColor;
+    border-radius: 10px;
+}
+
+#registerPane {
+    margin: 16px auto 0 auto;
+    padding: 14px 22px;
+    width: fit-content;
+    max-width: 90%;
+    background-color: #fffef7;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 16px 10px 18px 12px / 12px 18px 10px 16px;
+    box-shadow: 4px 4px 0px #2b2b2b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+#registerPane h3 {
+    margin: 0;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.15rem;
+    color: #2b2b2b;
+    letter-spacing: 0.5px;
+}
+
+#registerButton {
+    padding: 8px 18px;
+    font-family: 'Cabin Sketch', cursive, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+    background-color: #34a550;
+    border: 2.5px solid #2b2b2b;
+    border-radius: 12px 8px 14px 10px;
+    box-shadow: 3px 3px 0px #2b2b2b;
+    cursor: pointer;
+    transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#registerButton:hover {
+    background-color: #187425;
+    transform: translateY(-2px);
+    box-shadow: 4px 5px 0px #2b2b2b;
+}
+
+#registerButton:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2b2b2b;
+}
+#loginFormBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+#registerPane {
+    position: static !important;
+    float: none !important;
+    margin: 14px auto 0 auto !important;
+}

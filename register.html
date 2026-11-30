@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Abogado | Registrarse</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/utiles.js"></script>
+</head>
+<body id="loginBackground">
+    <img id="abogadoLogo" src="images/abogadologonbg.png" alt="El Abogado">
+
+    <div id="loginFormBox">
+        <input id="regUser" type="text" placeholder="Usuario">
+        <input id="regPass" type="password" placeholder="Contraseña">
+        <input id="regPassConfirm" type="password" placeholder="Repetir contraseña">
+        <button type="button" id="registerButton" onclick="registerPlayer();">REGISTRARSE</button>
+        <div id="registerMsg" style="font-weight:bold; text-align:center;"></div>
+
+        <div id="registerPane" align="center">
+            <h3>¿Ya tienes una cuenta?</h3>
+            <button type="button" id="loginButton" onclick="window.location.href='index.html';">INICIAR SESIÓN</button>
+        </div>
+    </div>
+
+    <footer id="hechoPor">Feito por : Da Palma | Todos os direitos reservados</footer>
+</body>
+</html>

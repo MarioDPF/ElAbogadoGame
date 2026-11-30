@@ -1,22 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Abogado</title>
+    <title>El Abogado | Iniciar Sesión</title>
     <link rel="stylesheet" href="styles.css">
     <script src="js/utiles.js"></script>
-    
 </head>
 <body id="loginBackground">
-    <img id="abogadoLogo" src="images/abogadologonbg.png" alt="">
-    <div>
+    <img id="abogadoLogo" src="images/abogadologonbg.png" alt="El Abogado">
+
+    <div id="loginFormBox">
         <input id="loginUser" type="text" placeholder="Usuario">
-        <p>
         <input id="loginPass" type="password" placeholder="Contraseña">
-        <p>
         <button type="submit" id="loginButton" onclick="checkLogin();">INICIAR</button>
+
+        <div id="registerPane" align="center">
+            <h3>¿No tienes una cuenta?</h3>
+            <button type="button" id="registerButton" onclick="window.location.href = 'register.html'">¡REGÍSTRATE!</button>
+        </div>
     </div>
+
     <footer id="hechoPor">Feito por : Da Palma | Todos os direitos reservados</footer>
 </body>
 </html>

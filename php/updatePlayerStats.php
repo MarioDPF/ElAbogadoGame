@@ -5,6 +5,8 @@ $id = $_POST['id'];
 $xpGanada = $_POST['xp'];
 $monedasGanadas = $_POST['monedas'];
 $victoria = $_POST['victoria']; // 1 si gana, 0 si pierde
+$palabra = $_POST['palabra'];
+$fallos = $_POST['fallos'];
 
 // 1. Sacamos los datos actuales del jugador
 $sql = "SELECT * FROM player WHERE id = $id";
@@ -15,6 +17,9 @@ $fila = mysqli_fetch_assoc($resultado);
 $xpActual = $fila['xp_actual'] + $xpGanada;
 $xpTotal = $fila['xp_total'] + $xpGanada;
 $nivel = $fila['nivel'];
+
+if ($xpActual < 0) $xpActual = 0;
+if ($xpTotal < 0) $xpTotal = 0;
 
 // Si llega a 1000 de XP actual, sube de nivel
 if ($xpActual >= 1000) {
@@ -39,7 +44,7 @@ if ($rachaActual > $mejorRacha) {
     $mejorRacha = $rachaActual;
 }
 
-// 3. Guardamos todo en la base de datos
+// 3. Actualizamos las estadísticas del jugador
 $update = "UPDATE player SET 
     nivel = $nivel,
     xp_actual = $xpActual,
@@ -52,6 +57,14 @@ $update = "UPDATE player SET
     WHERE id = $id";
 
 mysqli_query($conexion, $update);
+
+// 4. Insertamos la partida en el historial
+$resultadoTexto = ($victoria == 1) ? 'GANADA' : 'PERDIDA';
+
+$insertPartida = "INSERT INTO partidas (player_id, palabra, resultado, fallos, xp_ganada, monedas_ganadas) 
+                  VALUES ($id, '$palabra', '$resultadoTexto', $fallos, $xpGanada, $monedasGanadas)";
+
+mysqli_query($conexion, $insertPartida);
 
 echo json_encode(["success" => true]);
 ?>

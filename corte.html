@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,7 +7,43 @@
     <link rel="stylesheet" href="styles.css">
     <script src="js/utiles.js"></script>
 </head>
-<body id="background">
+<body id="background" onload="cargarPaseBatalla()">
+
+    <h1 align="center" class="defaultTitle" style="color: #eab308;">PASE A LA CORTE</h1>
+
+    <div id="paseHeaderCard">
+        <div class="paseHeaderTop">
+            <div>
+                <span class="paseUserLabel">ABOGADO:</span>
+                <strong id="paseUsername">---</strong>
+            </div>
+            <div class="paseNivelBadge">
+                NIVEL <span id="paseNivelActual">1</span>
+            </div>
+            <div class="paseTokenBadge">
+                🎟️ TOKENS: <span id="paseTokensDisponibles">0</span>
+            </div>
+            <div>
+                <span class="paseUserLabel">MONEDAS:</span>
+                <strong id="paseMonedas" style="color: #16a34a;">0</strong>
+            </div>
+        </div>
+
+        <div class="paseBarraWrapper">
+            <div id="paseBarraProgreso" class="paseBarraRelleno" style="width: 0%;"></div>
+            <span id="paseTextoXp" class="paseBarraTexto">0 / 100 XP para el siguiente Token</span>
+        </div>
+
+        <div class="paseHeaderBottom">
+            <span id="paseDesbloqueadosInfo">Recompensas canjeadas: 0 / 100 (Tokens obtenidos: 0 / 100)</span>
+            <button class="defaultB" style="font-size: 1.05rem; padding: 6px 14px;" onclick="irANivelActual()">IR A MI NIVEL</button>
+        </div>
+    </div>
+
+    <div id="paseTrackWrapper">
+        <div id="paseTrack" class="paseTrack"></div>
+    </div>
+
     <button id="atrasButton" onclick="window.location.href = 'mainMenu.html';">ATRÁS</button>
 </body>
 </html>

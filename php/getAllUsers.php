@@ -1,6 +1,6 @@
 <?php
 $conexion = new mysqli("localhost", "root", "", "ahorcado");
-$resultado = $conexion->query("SELECT username, nivel, monedas, xp_total, partidas_jugadas, partidas_ganadas FROM player ORDER BY id ASC");
+$resultado = $conexion->query("SELECT username, titulo_skin, nivel, monedas, xp_total, partidas_jugadas, partidas_ganadas, racha_actual, mejor_racha FROM player ORDER BY id ASC");
 
 $usuarios = [];
 while ($usuario = $resultado->fetch_assoc()) {

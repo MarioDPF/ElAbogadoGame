@@ -1,13 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Abogado | Boletines de Estado</title>
+    <title>Boletines del Estado - El Abogado</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="js/utiles.js"></script>
 </head>
 <body id="background">
-    <button id="atrasButton" onclick="window.location.href = 'mainMenu.html';">ATRÁS</button>
+    <h1 class="defaultTitle">BOLETINES DEL ESTADO</h1>
+    <p style="text-align:center;">Publicaciones oficiales del juzgado: abre boletines para desbloquear skins, títulos o monedas extra.</p>
+    <p style="text-align:center; font-weight:bold;">🪙 Monedas disponibles: <span id="boletinMonedas">0</span></p>
+
+    <div id="boletinesCajasGrid">
+        <div class="cajaBoletinCard caja-titulos" onclick="abrirCajaTipo('titulos')">
+            <div class="cajaEmoji">⚖️📜</div>
+            <div class="cajaTitulo">BOLETÍN DE TÍTULOS</div>
+            <p class="cajaDesc">Sentencias, cargos y distinciones para tu expediente o monedas extra.</p>
+            <div class="cajaProb">Prob. baja en épicos/legendarios · Incluye monedas</div>
+            <button type="button" class="btnAbrirCaja">ABRIR (100 🪙)</button>
+        </div>
+
+        <div class="cajaBoletinCard caja-temas" onclick="abrirCajaTipo('temas')">
+            <div class="cajaEmoji">🎨📓</div>
+            <div class="cajaTitulo">BOLETÍN DE TEMAS</div>
+            <p class="cajaDesc">Nuevos colores para el fondo cuadriculado o monedas del juzgado.</p>
+            <div class="cajaProb">Prob. baja en épicos/legendarios · Incluye monedas</div>
+            <button type="button" class="btnAbrirCaja">ABRIR (100 🪙)</button>
+        </div>
+
+        <div class="cajaBoletinCard caja-punteros" onclick="abrirCajaTipo('punteros')">
+            <div class="cajaEmoji">✒️🪄</div>
+            <div class="cajaTitulo">BOLETÍN DE PUNTEROS</div>
+            <p class="cajaDesc">Tizas, plumas y cursores especiales o recompensa en monedas.</p>
+            <div class="cajaProb">Prob. baja en épicos/legendarios · Incluye monedas</div>
+            <button type="button" class="btnAbrirCaja">ABRIR (100 🪙)</button>
+        </div>
+    </div>
+
+    <div id="resultadoBoletin"></div>
+
+    <div id="inventarioBoletinWrapper">
+        <h3>📁 OBJETOS OBTENIDOS EN BOLETINES</h3>
+        <div id="inventarioBoletin"></div>
+    </div>
+
+    <script src="js/utiles.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            cargarBoletines();
+        });
+    </script>
+
+        <button id="atrasButton" onclick="window.location.href = 'mainMenu.html';">ATRÁS</button>
 </body>
 </html>

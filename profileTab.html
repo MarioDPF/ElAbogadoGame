@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Abogado | Perfil</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/utiles.js"></script>
+</head>
+<body id="background" onload="playerStats(); playerMatches(); cargarConsumibles(); cargarTitulosPerfil(); aplicarTodasLasSkins();">
+
+    <div align="center" id="statsContainer">
+        <h1 class="defaultTitle">ESTADISTICAS</h1>
+        <div id="playerStats"></div>
+    </div>
+
+    <div align="center" id="consumiblesContainer">
+        <h1 class="defaultTitle" style="color: #8731f1;">CONSUMIBLES</h1>
+        <div id="consumiblesCard">
+            <div class="consumibleGrupo">
+                <h3>⚖️ TÍTULO DE ABOGADO</h3>
+                <div class="consumibleOpciones">
+                    <select id="select_titulo_skin" class="skinSelect" onchange="equiparTitulo(this.value)">
+                        <option value="NOVATO">Novato</option>
+                        <option value="PASANTE NOVATO" disabled>🔒 Pasante Novato (Pase Nv. 5)</option>
+                        <option value="DEFENSOR DE OFICIO" disabled>🔒 Defensor de Oficio (Pase Nv. 15)</option>
+                        <option value="LETRADO ASTUTO" disabled>🔒 Letrado Astuto (Pase Nv. 25)</option>
+                        <option value="FISCAL DE HIERRO" disabled>🔒 Fiscal de Hierro (Pase Nv. 35)</option>
+                        <option value="MAESTRO DEL ESTRADO" disabled>🔒 Maestro del Estrado (Pase Nv. 45)</option>
+                        <option value="AZOTE DEL JURADO" disabled>🔒 Azote del Jurado (Pase Nv. 55)</option>
+                        <option value="JUEZ IMPLACABLE" disabled>🔒 Juez Implacable (Pase Nv. 65)</option>
+                        <option value="MAGISTRADO SUPREMO" disabled>🔒 Magistrado Supremo (Pase Nv. 75)</option>
+                        <option value="LEYENDA DEL TRIBUNAL" disabled>🔒 Leyenda del Tribunal (Pase Nv. 85)</option>
+                        <option value="SEÑOR DE LA CORTE" disabled>🔒 Señor de la Corte (Pase Nv. 95)</option>
+                        <option value="ABOGADO DIABLO" disabled>???</option>
+                        <option value="AZOTE DE FISCALES" disabled>???</option>
+                        <option value="SEÑOR DEL ESTRADO" disabled>???</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="consumibleGrupo">
+                <h3>🖱️ SKIN DEL CURSOR</h3>
+                <div class="consumibleOpciones">
+                    <select id="select_mouse_skin" class="skinSelect" onchange="equiparSkin('mouse_skin', this.value)">
+                        <option value="default">Clásico</option>
+                        <option value="cursor-tiza" disabled>🔒 Tiza Blanca (Pase Nv. 10)</option>
+                        <option value="cursor-dorada" disabled>🔒 Tiza Dorada (Pase Nv. 30)</option>
+                        <option value="cursor-mazo" disabled>🔒 Mazo de Juez (Pase Nv. 40)</option>
+                        <option value="cursor-pluma" disabled>🔒 Pluma Estilográfica (Pase Nv. 70)</option>
+                        <option value="cursor-esmeralda" disabled>???</option>
+                        <option value="cursor-rubi" disabled>???</option>
+                        <option value="cursor-sombra" disabled>???</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="consumibleGrupo">
+                <h3>🪢 SKIN DEL AHORCADO</h3>
+                <div class="consumibleOpciones">
+                    <select id="select_hangman_skin" class="skinSelect" onchange="equiparSkin('hangman_skin', this.value)">
+                        <option value="default">Clásico</option>
+                        <option value="hangman-neon" disabled>🔒 Tiza Neón (Pase Nv. 60)</option>
+                        <option value="hangman-rojo" disabled>🔒 Tinta Carmesí (Pase Nv. 80)</option>
+                        <option value="hangman-dorado" disabled>🔒 Trazo Dorado (Pase Nv. 100)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="consumibleGrupo">
+                <h3>🎨 COLOR DE TEMA / PIZARRA</h3>
+                <div class="consumibleOpciones">
+                    <select id="select_color_skin" class="skinSelect" onchange="equiparSkin('color_skin', this.value)">
+                        <option value="default">Clásico</option>
+                        <option value="tema-nordico" disabled>🔒 Azul Nórdico (Pase Nv. 20)</option>
+                        <option value="tema-nocturno" disabled>🔒 Modo Nocturno (Pase Nv. 50)</option>
+                        <option value="tema-imperial" disabled>🔒 Dorado Imperial (Pase Nv. 90)</option>
+                        <option value="tema-esmeralda" disabled>???</option>
+                        <option value="tema-carmin" disabled>???</option>
+                        <option value="tema-medianoche" disabled>???</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h1 align="center" class="defaultTitle">HISTORIAL DE PARTIDAS</h1>
+    <div align="center" id="matches"></div>
+
+    <button id="atrasButton" onclick="window.location.href = 'mainMenu.html';">ATRÁS</button>
+</body>
+</html>

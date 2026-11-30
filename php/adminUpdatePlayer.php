@@ -1,23 +1,22 @@
 <?php
-$conexion = mysqli_connect("localhost", "root", "", "ahorcado");
+$conexion = new mysqli("localhost", "root", "", "ahorcado");
 
-$usernameOriginal = $_POST['usernameOriginal'];
-$columna = $_POST['columna'];
-$nuevoValor = $_POST['nuevoValor'];
+$usernameOriginal = $_POST["usernameOriginal"];
+$username = $_POST["username"];
+$nivel = (int)$_POST["nivel"];
+$monedas = (int)$_POST["monedas"];
+$xp_total = (int)$_POST["xp_total"];
+$xp_actual = $xp_total % 100;
+$partidas_jugadas = (int)$_POST["partidas_jugadas"];
+$partidas_ganadas = (int)$_POST["partidas_ganadas"];
+$racha_actual = (int)$_POST["racha_actual"];
+$mejor_racha = (int)$_POST["mejor_racha"];
 
-// Lista blanca de columnas permitidas para evitar errores SQL
-$permitidas = ["username", "nivel", "monedas", "xp_total", "partidas_jugadas", "partidas_ganadas"];
+$stmt = $conexion->prepare("UPDATE player SET username = ?, nivel = ?, monedas = ?, xp_total = ?, xp_actual = ?, partidas_jugadas = ?, partidas_ganadas = ?, racha_actual = ?, mejor_racha = ? WHERE username = ?");
+$stmt->bind_param("siiiiiiiis", $username, $nivel, $monedas, $xp_total, $xp_actual, $partidas_jugadas, $partidas_ganadas, $racha_actual, $mejor_racha, $usernameOriginal);
+$ok = $stmt->execute();
 
-if (in_array($columna, $permitidas)) {
-    // Si es texto (username) lleva comillas; si es número no
-    if ($columna == "username") {
-        $sql = "UPDATE player SET username = '$nuevoValor' WHERE username = '$usernameOriginal'";
-    } else {
-        $sql = "UPDATE player SET $columna = $nuevoValor WHERE username = '$usernameOriginal'";
-    }
-    mysqli_query($conexion, $sql);
-    echo json_encode(["success" => true]);
-} else {
-    echo json_encode(["success" => false]);
-}
+header('Content-Type: application/json');
+echo json_encode(["success" => $ok]);
+$conexion->close();
 ?>

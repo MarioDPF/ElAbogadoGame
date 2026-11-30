@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Abogado 0.1</title>
+    <title>El Abogado 1.0</title>
     <link rel="stylesheet" href="styles.css">
     <script src="js/utiles.js"></script>
 </head>
-<body id="background" onload="playerStats()">
-    <h1 id="bienvenido">Bienvenido, <span id="name"></span></h1>
+<body id="background" onload="playerMenu()">
+    <h1 id="bienvenido">Bienvenido <span id="name"></span></h1>
     <script>
         document.getElementById('name').textContent = sessionStorage.getItem('username') || '';
     </script>
 
     <div id="menuWrapper">
         <div id="extraButtons">
-            <button id="paseCorte" onclick="window.location.href = 'corte.html';">PASE A LA CORTE</button>
-            <button id="boletines" onclick="window.location.href = 'boletines.html';">BOLETINES DE ESTADO</button>
+            <button id="paseCorte" onclick="window.location.href = 'corte.html';">🏅PASE A LA CORTE🏅</button>
+            <button id="boletines" onclick="window.location.href = 'boletines.html';">💼BOLETINES DE ESTADO💼</button>
         </div>
 
         <div id="botonesMenu">
@@ -27,7 +27,7 @@
         </div>
     </div>
 
-    <div align="center" id="statsContainer">
+    <div align="center" id="profileContainer">
         <h2 id="statsTitle" >STATS</h2>
         <div id="playerStats"></div>
     </div>

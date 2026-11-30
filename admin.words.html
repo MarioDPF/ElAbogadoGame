@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Abogado | Palabras y Categorías</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/utiles.js"></script>
+</head>
+<body id="background" onload="cargarCategoriasYPalabras()">
+
+    <h1 align="center" class="defaultTitle" style="color: #2563eb;">PALABRAS Y CATEGORÍAS</h1>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 18px;">
+        <input type="text" id="nuevaCategoriaInput" placeholder="Nueva categoría..." 
+               style="padding: 8px 14px; font-size: 1.2rem; background: #fffef7; border: 2.5px solid #2b2b2b; border-radius: 12px;">
+        <button class="defaultB" style="font-size: 1.1rem; padding: 8px 14px;" onclick="crearCategoria()">AÑADIR CATEGORÍA</button>
+    </div>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 28px;">
+        <input type="text" id="nuevaPalabraInput" placeholder="Nueva palabra..." 
+               style="padding: 8px 14px; font-size: 1.2rem; background: #fffef7; border: 2.5px solid #2b2b2b; border-radius: 12px;">
+        <select id="selectCategoriaPalabra" 
+                style="padding: 8px 14px; font-size: 1.2rem; background: #fef08a; border: 2px solid #2b2b2b; border-radius: 10px;"></select>
+        <button class="defaultB" style="font-size: 1.1rem; padding: 8px 14px; background-color: #16a34a;" onclick="crearPalabra()">AÑADIR PALABRA</button>
+    </div>
+
+    <div align="center" id="contenido"></div>
+
+    <button id="atrasButton" onclick="window.location.href = 'admin.panel.html';">ATRÁS</button>
+</body>
+</html>

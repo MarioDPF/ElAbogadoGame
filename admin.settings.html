@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Abogado | Ajustes</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="js/utiles.js"></script>
+</head>
+<body id="background">
+    <h1 align="center" class="defaultTitle" style="color: #d39fe9;">AJUSTES</h1>
+
+<div id="ajustesBoard" align="center">
+
+    <h2 style="color: #5c98f1;">AJUSTES DE CUENTA</h2>
+
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <h3>Modificar username</h3>
+        <input id="nuevaUsername">
+        <button class="defaultB" onclick="cambiarUsername();">CAMBIAR USER</button>
+    </div>
+    
+    <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+        <h3>Modificar contraseña</h3>
+        <input type="password" id="nuevaPass">
+        <button class="defaultB" onclick="cambiarContraseña();">CAMBIAR PASS</button>
+    </div>
+
+
+    <!-- Aquí debajo puedes seguir escribiendo y todo irá uno debajo de otro -->
+    <div>
+        <h3>Otra opción</h3>
+        <p>Más contenido debajo...</p>
+    </div>
+
+</div>
+    
+    <button id="atrasButton" onclick="window.location.href = 'admin.panel.html';">ATRÁS</button>
+</body>
+</html>

@@ -1,24 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Abogado | Clasificación</title>
+    <title>El Abogado | Jugadores</title>
     <link rel="stylesheet" href="styles.css">
     <script src="js/utiles.js"></script>
 </head>
 <body id="background" onload="tablaAdminJugadores()">
-    <h1 align="center" class="defaultTitle" style="color: #8731f1;">JUGADORES</h1>
 
-    <select id="leaderboardFilter" onchange="tablaAdminJugadores()">
-        <option value="id" selected>FILTRAR</option>
-        <option value="nivel">NIVEL</option>
-        <option value="xp_total">XP TOTAL</option>
-        <option value="monedas">MONEDAS</option>
-        <option value="partidas_jugadas">PARTIDAS JUGADAS</option>
-        <option value="partidas_ganadas">PARTIDAS GANADAS</option>
-    </select>
+    <h1 align="center" class="defaultTitle" style="color: #8731f1;">JUGADORES</h1>
     
+    <div style="display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 20px;">
+        <input type="text" id="buscadorJugador" onkeyup="filtrarJugadoresAdmin()" placeholder="Buscar jugador..." 
+               style="padding: 10px 16px; font-size: 1.25rem; background: #fffef7; border: 2.5px solid #2b2b2b; border-radius: 14px 8px 16px 10px; box-shadow: 3px 4px 0px #8731f1; outline: none;">
+
+        <select id="leaderboardFilter" onchange="tablaAdminJugadores()" style="margin: 0;">
+            <option value="id" selected>FILTRAR</option>
+            <option value="nivel">NIVEL</option>
+            <option value="xp_total">XP TOTAL</option>
+            <option value="monedas">MONEDAS</option>
+            <option value="partidas_jugadas">PARTIDAS JUGADAS</option>
+            <option value="partidas_ganadas">PARTIDAS GANADAS</option>
+        </select>
+    </div>
+    
+    <div align="center" style="margin-bottom: 15px;">
+        <input id="banToolInput" placeholder="Motivo del baneo" hidden>
+        <button id="banToolButton" onclick="banearJugador()" hidden>BANEAR</button>
+        <button id="banToolCancel" onclick="hideBanReason()" hidden>CANCELAR</button>
+    </div>
+
+    <!-- formulari -->
+    <div id="editPlayerBox" hidden style="width: 90%; max-width: 780px; margin: 0 auto 22px auto; padding: 16px 20px; background: #fffef7; border: 3px solid #2b2b2b; border-radius: 16px 10px 18px 12px; box-shadow: 4px 5px 0px #8731f1; text-align: center;">
+        <h3 style="margin: 0 0 12px 0; color: #8731f1;">EDITANDO A: <span id="editTituloUser"></span></h3>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 14px;">
+            <label>Nickname: <input type="text" id="edit_username" style="width: 115px;"></label>
+            <label>Nivel: <input type="number" id="edit_nivel" style="width: 65px;"></label>
+            <label>Monedas: <input type="number" id="edit_monedas" style="width: 80px;"></label>
+            <label>XP Total: <input type="number" id="edit_xp_total" style="width: 85px;"></label>
+            <label>Jugadas: <input type="number" id="edit_partidas_jugadas" style="width: 70px;"></label>
+            <label>Ganadas: <input type="number" id="edit_partidas_ganadas" style="width: 70px;"></label>
+            <label>Racha: <input type="number" id="edit_racha_actual" style="width: 65px;"></label>
+            <label>Mejor Racha: <input type="number" id="edit_mejor_racha" style="width: 65px;"></label>
+        </div>
+        <button class="defaultB" style="font-size: 1rem; padding: 6px 16px; background: #16a34a; color: #fff;" onclick="guardarEdicionJugador()">GUARDAR</button>
+        <button class="defaultB" style="font-size: 1rem; padding: 6px 16px; background: #d93848; color: #fff;" onclick="cerrarEdicionJugador()">CANCELAR</button>
+    </div>
+
     <div align="center" id="contenido"></div>
     
     <button id="atrasButton" onclick="window.location.href = 'admin.panel.html';">ATRÁS</button>

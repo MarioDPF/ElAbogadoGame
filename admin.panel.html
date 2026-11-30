@@ -7,19 +7,14 @@
     <link rel="stylesheet" href="styles.css">
     <script src="js/utiles.js"></script>
 </head>
-<body id="background" onload="playerStats()">
+<body id="background">
     <h1 id="bienvenido">PANEL DE ADMINISTRACIÓN</h1>
-    <script>
-        document.getElementById('name').textContent = sessionStorage.getItem('username') || '';
-    </script>
 
-
-        <div id="botonesMenu">
-            <button id="clasificacion" onclick="window.location.href = 'admin.players.html';">JUGADORES</button>
-            <button id="ajustes" onclick="window.location.href = 'settings.html';">AJUSTES</button>
-            <button id="salir" onclick="window.location.href = 'index.html';">SALIR </button>
-        </div>
-    </div>  
-
+    <div id="botonesMenu">
+        <button id="clasificacion" onclick="window.location.href = 'admin.players.html';">JUGADORES</button>
+        <button id="palabrasAdmin" onclick="window.location.href = 'admin.words.html';">PALABRAS</button>
+        <button id="ajustes" onclick="window.location.href = 'admin.settings.html';">AJUSTES</button>
+        <button id="salir" onclick="window.location.href = 'index.html';">SALIR</button>
+    </div>
 </body>
 </html>
